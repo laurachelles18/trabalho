@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cadastro | Mobius</title>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, Helvetica, Arial, sans-serif;
+      background: linear-gradient(180deg, #f9f7f3 0%, #ecf0e5 100%);
+      color: #2f4734;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .signup-shell {
+      width: min(980px, 100%);
+      background: #fff;
+      border: 1px solid #dde4d8;
+      border-radius: 18px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      box-shadow: 0 16px 36px rgba(47, 71, 52, 0.12);
+    }
+
+    .signup-side {
+      background: linear-gradient(160deg, #588157 0%, #3a5e3f 100%);
+      color: #fff;
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .signup-side i {
+      font-size: 34px;
+    }
+
+    .signup-side h1 {
+      font-size: clamp(1.4rem, 2vw, 1.9rem);
+      line-height: 1.25;
+    }
+
+    .signup-side p {
+      line-height: 1.6;
+      opacity: 0.95;
+    }
+
+    .signup-form-wrap {
+      padding: 32px 26px;
+      background:
+        radial-gradient(circle at 92% 0%, rgba(88, 129, 87, 0.08) 0%, transparent 30%),
+        #fff;
+    }
+
+    .signup-form-wrap h2 {
+      margin-bottom: 4px;
+      font-size: 1.5rem;
+    }
+
+    .subtitle {
+      color: #55705b;
+      margin-bottom: 18px;
+    }
+
+    .top-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #2f4734;
+      background: #eef5eb;
+      border: 1px solid #d7e3d2;
+    }
+
+    .helper {
+      font-size: 0.8rem;
+      color: #68816e;
+    }
+
+    .type-switch {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .type-option {
+      border: 1px solid #cfd8ca;
+      background: #f5f8f3;
+      color: #3e5943;
+      height: 40px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .type-option.is-active {
+      border-color: #588157;
+      background: #588157;
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(47, 71, 52, 0.2);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      padding: 14px;
+      border: 1px solid #e3eadf;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #fcfdfb 0%, #f7faf5 100%);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .type-fields {
+      display: none;
+    }
+
+    .type-fields.is-visible {
+      display: contents;
+    }
+
+    label {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: #304735;
+    }
+
+    input,
+    select {
+      height: 42px;
+      border: 1px solid #cfd8ca;
+      border-radius: 10px;
+      padding: 0 12px;
+      font-size: 0.95rem;
+      outline: none;
+      background: #fff;
+      color: #2b402f;
+      transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: #588157;
+      box-shadow: 0 0 0 3px rgba(88, 129, 87, 0.15);
+      transform: translateY(-1px);
+    }
+
+    input::placeholder {
+      color: #8a9d8d;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #475c4c;
+    }
+
+    .check-row input {
+      margin-top: 2px;
+      width: 16px;
+      height: 16px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    button,
+    .link-btn {
+      height: 42px;
+      border-radius: 10px;
+      border: none;
+      padding: 0 16px;
+      font-weight: 700;
+      font-size: 0.93rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    button {
+      background: #588157;
+      color: #fff;
+      min-width: 180px;
+      box-shadow: 0 10px 18px rgba(58, 94, 63, 0.22);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:hover {
+      opacity: 0.95;
+      transform: translateY(-1px);
+      box-shadow: 0 13px 22px rgba(58, 94, 63, 0.25);
+    }
+
+    .link-btn {
+      background: #edf3ea;
+      color: #36513b;
+      border: 1px solid #d6e0d1;
+    }
+
+    .form-note {
+      margin-top: 12px;
+      font-size: 0.86rem;
+      color: #69816f;
+    }
+
+    .required {
+      color: #6f8d72;
+      font-size: 0.82rem;
+      margin-left: 2px;
+    }
+
+    @media (max-width: 860px) {
+      .signup-shell {
+        grid-template-columns: 1fr;
+      }
+
+      .signup-side {
+        padding: 24px 22px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .type-switch {
+        grid-template-columns: 1fr;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="teste.css" />
+  <link rel="stylesheet" href="cadastro.css" />
+</head>
+<body class="cadastro-page">
+  <section class="signup-shell" aria-label="Tela de cadastro">
+    <aside class="signup-side">
+      <i class="fa-solid fa-seedling" aria-hidden="true"></i>
+      <h1>Cadastre-se na Mobius</h1>
+      <p>
+        Crie sua conta para acompanhar pontos de coleta, dicas de separacao e
+        impacto das suas acoes no meio ambiente.
+      </p>
+    </aside>
+
+    <div class="signup-form-wrap">
+      <h2>Novo cadastro</h2>
+      <p class="subtitle">Preencha os dados para comecar.</p>
+      <div class="top-meta">
+        <span class="badge">
+          <img class="otter-mini" src="img/Otter.png" alt="Mascote lontra Mobius" />
+          <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+          Ambiente seguro
+        </span>
+        <span class="helper">Campos com * sao obrigatorios</span>
+      </div>
+
+      <form>
+        <input id="tipoCadastro" name="tipoCadastro" type="hidden" value="cliente" />
+        <div class="type-switch" aria-label="Tipo de cadastro">
+          <button class="type-option is-active" type="button" data-type="cliente">Cliente</button>
+          <button class="type-option" type="button" data-type="funcionario">Funcionario</button>
+          <button class="type-option" type="button" data-type="empresa">Empresa</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="nome">Nome <span class="required">*</span></label>
+            <input id="nome" name="nome" type="text" placeholder="Seu nome" required />
+          </div>
+
+          <div class="field">
+            <label for="sobrenome">Sobrenome <span class="required">*</span></label>
+            <input
+              id="sobrenome"
+              name="sobrenome"
+              type="text"
+              placeholder="Seu sobrenome"
+              required
+            />
+          </div>
+
+          <div class="field full">
+            <label for="email">E-mail <span class="required">*</span></label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              placeholder="voce@exemplo.com"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="telefone">Telefone <span class="required">*</span></label>
+            <input
+              id="telefone"
+              name="telefone"
+              type="tel"
+              placeholder="(00) 00000-0000"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="cidade">Cidade <span class="required">*</span></label>
+            <input id="cidade" name="cidade" type="text" placeholder="Sua cidade" required />
+          </div>
+
+          <div class="field full type-fields is-visible" data-fields="cliente">
+            <label for="interesse">Principal interesse <span class="required">*</span></label>
+            <select id="interesse" name="interesse" required>
+              <option value="">Selecione</option>
+              <option value="coleta">Pontos de coleta</option>
+              <option value="educacao">Educacao ambiental</option>
+              <option value="compostagem">Compostagem</option>
+              <option value="voluntariado">Voluntariado</option>
+            </select>
+          </div>
+
+          <div class="field type-fields" data-fields="funcionario">
+            <label for="cargo">Cargo</label>
+            <input id="cargo" name="cargo" type="text" placeholder="Ex.: Educador ambiental" />
+          </div>
+
+          <div class="field type-fields" data-fields="funcionario">
+            <label for="setor">Setor</label>
+            <select id="setor" name="setor">
+              <option value="">Selecione</option>
+              <option value="coleta">Coleta</option>
+              <option value="operacoes">Operacoes</option>
+              <option value="educacao">Educacao ambiental</option>
+              <option value="administrativo">Administrativo</option>
+            </select>
+          </div>
+
+          <div class="field full type-fields" data-fields="funcionario">
+            <label for="matricula">Matricula</label>
+            <input id="matricula" name="matricula" type="text" placeholder="Numero de matricula" />
+          </div>
+
+          <div class="field full type-fields" data-fields="empresa">
+            <label for="razaoSocial">Razao social</label>
+            <input id="razaoSocial" name="razaoSocial" type="text" placeholder="Nome oficial da empresa" />
+          </div>
+
+          <div class="field type-fields" data-fields="empresa">
+            <label for="cnpj">CNPJ</label>
+            <input id="cnpj" name="cnpj" type="text" placeholder="00.000.000/0000-00" />
+          </div>
+
+          <div class="field type-fields" data-fields="empresa">
+            <label for="segmento">Segmento</label>
+            <select id="segmento" name="segmento">
+              <option value="">Selecione</option>
+              <option value="industria">Industria</option>
+              <option value="comercio">Comercio</option>
+              <option value="servicos">Servicos</option>
+              <option value="educacao">Educacao</option>
+            </select>
+          </div>
+
+          <div class="field full type-fields" data-fields="empresa">
+            <label for="responsavel">Responsavel</label>
+            <input id="responsavel" name="responsavel" type="text" placeholder="Nome do responsavel" />
+          </div>
+        </div>
+
+        <label class="check-row" for="termos">
+          <input id="termos" name="termos" type="checkbox" required />
+          <span>Concordo com os termos e com o uso dos meus dados para contato.</span>
+        </label>
+
+        <div class="actions">
+          <button type="submit">Criar cadastro</button>
+          <a class="link-btn" href="teste.html">Voltar para o site</a>
+        </div>
+
+        <p class="form-note">* Tela visual. Podemos ligar esse formulario no backend depois.</p>
+      </form>
+    </div>
+  </section>
+  <script>
+    const typeButtons = document.querySelectorAll(".type-option");
+    const typeGroups = document.querySelectorAll(".type-fields");
+    const tipoCadastroInput = document.getElementById("tipoCadastro");
+
+    function setFieldRequirement(groupType, enabled) {
+      typeGroups.forEach((group) => {
+        if (group.dataset.fields !== groupType) return;
+        const elements = group.querySelectorAll("input, select");
+        elements.forEach((element) => {
+          if (enabled) {
+            element.setAttribute("required", "required");
+          } else {
+            element.removeAttribute("required");
+          }
+        });
+      });
+    }
+
+    function applyType(type) {
+      typeButtons.forEach((button) => {
+        button.classList.toggle("is-active", button.dataset.type === type);
+      });
+
+      typeGroups.forEach((group) => {
+        group.classList.toggle("is-visible", group.dataset.fields === type);
+      });
+
+      tipoCadastroInput.value = type;
+      setFieldRequirement("cliente", type === "cliente");
+      setFieldRequirement("funcionario", type === "funcionario");
+      setFieldRequirement("empresa", type === "empresa");
+    }
+
+    typeButtons.forEach((button) => {
+      button.addEventListener("click", () => applyType(button.dataset.type));
+    });
+
+    applyType("cliente");
+  </script>
+</body>
+</html>

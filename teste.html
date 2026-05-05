@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mobius | Reciclagem com impacto</title>
+  <link rel="stylesheet" href="teste.css" />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+</head>
+<body>
+  <script>
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.documentElement.classList.add("js-reveal");
+    }
+  </script>
+  <header>
+    <nav>
+      <i class="fa-solid fa-otter brand-icon" aria-hidden="true"></i>
+      <a class="logo" href="/">Mobius</a>
+      <div class="mobile-menu">
+        <div class="line1"></div>
+        <div class="line2"></div>
+        <div class="line3"></div>
+      </div>
+      <ul class="nav-list">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#pontos">Pontos de coleta</a></li>
+        <li><a href="#contato">Contato</a></li>
+        <li><a href="cadastro.html">Entrar</a></li>
+        </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="sobre">
+      <div class="hero-text">
+        <h4>Reciclagem inteligente</h4>
+        <h1>A lontra da Mobius te ajuda a reciclar melhor</h1>
+        <p>
+          Transformamos descarte em impacto positivo. Descubra como separar seus
+          residuos, encontrar pontos de coleta e acompanhar o efeito das suas
+          atitudes no meio ambiente.
+        </p>
+        <a href="#pontos" class="cta-button">Quero reciclar agora</a>
+      </div>
+
+      <section class="carousel" aria-label="Acoes de reciclagem">
+        <button class="carousel-btn prev" aria-label="Slide anterior">&#10094;</button>
+        <div class="carousel-track-container">
+          <div class="carousel-track">
+            <article class="slide current-slide">
+              <img src="img/Otter.png" alt="Mascote lontra da Mobius" />
+              <div class="slide-caption">Nosso mascote cuida dos rios e inspira mudanca.</div>
+            </article>
+            <article class="slide">
+              <img src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?auto=format&fit=crop&w=1200&q=80" alt="Pessoa separando residuos reciclaveis" />
+              <div class="slide-caption">Comece separando os residuos por tipo em casa.</div>
+            </article>
+            <article class="slide">
+              <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=1200&q=80" alt="Lixeiras de coleta seletiva por cor" />
+              <div class="slide-caption">Use as cores certas das lixeiras para cada material.</div>
+            </article>
+            <article class="slide">
+              <img src="https://images.unsplash.com/photo-1528323273322-d81458248d40?auto=format&fit=crop&w=1200&q=80" alt="Reciclagem de plastico" />
+              <div class="slide-caption">Plastico limpo e seco facilita a reciclabilidade.</div>
+            </article>
+            <article class="slide">
+              <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?auto=format&fit=crop&w=1200&q=80" alt="Reciclagem de vidro e metal" />
+              <div class="slide-caption">Vidro e metal bem separados geram maior reaproveitamento.</div>
+            </article>
+            <article class="slide">
+              <img src="https://images.unsplash.com/photo-1605600659908-0ef719419d41?auto=format&fit=crop&w=1200&q=80" alt="Ponto de coleta seletiva na cidade" />
+              <div class="slide-caption">Leve os materiais ao ponto de coleta mais proximo.</div>
+            </article>
+            <article class="slide">
+              <img src="https://images.unsplash.com/photo-1473448912268-2022ce9509d8?auto=format&fit=crop&w=1200&q=80" alt="Natureza preservada" />
+              <div class="slide-caption">Reciclar protege rios, fauna e o futuro da cidade.</div>
+            </article>
+            <article class="slide">
+              <img src="https://images.unsplash.com/photo-1466637574441-749b8f19452f?auto=format&fit=crop&w=1200&q=80" alt="Comunidade em acao ambiental" />
+              <div class="slide-caption">Com a comunidade unida, o impacto positivo cresce.</div>
+            </article>
+          </div>
+        </div>
+        <button class="carousel-btn next" aria-label="Proximo slide">&#10095;</button>
+      </section>
+    </section>
+
+    <section class="highlights" id="pontos">
+      <article class="highlight-item">
+        <i class="fa-solid fa-recycle"></i>
+        <h3>Separação simples</h3>
+        <p>Guia rapido para plastico, vidro, papel e metal sem complicacao.</p>
+      </article>
+      <article class="highlight-item">
+        <i class="fa-solid fa-location-dot"></i>
+        <h3>Pontos proximos</h3>
+        <p>Encontre locais de entrega voluntaria perto da sua regiao.</p>
+      </article>
+      <article class="highlight-item">
+        <i class="fa-solid fa-seedling"></i>
+        <h3>Impacto real</h3>
+        <p>Acompanhe como pequenas acoes viram grandes resultados.</p>
+      </article>
+    </section>
+
+    <section class="bins-parallax" aria-label="Cores das lixeiras de reciclagem">
+      <div class="parallax-overlay">
+        <div class="bins-header">
+          <h2>Cores das lixeiras e suas funcionalidades</h2>
+          <p>
+            Use a cor certa para cada tipo de residuo. Separar bem evita contaminacao e aumenta o reaproveitamento.
+          </p>
+        </div>
+
+        <div class="bins-grid">
+          <article class="bin-card blue">
+            <div class="bin-head">
+              <span class="bin-icon" aria-hidden="true"><i class="fa-solid fa-trash-can"></i></span>
+              <h3><span>Papel</span>Azul</h3>
+            </div>
+            <p>Jornais, cadernos e caixas secas. Evite papel engordurado ou molhado.</p>
+          </article>
+          <article class="bin-card red">
+            <div class="bin-head">
+              <span class="bin-icon" aria-hidden="true"><i class="fa-solid fa-trash-can"></i></span>
+              <h3><span>Plastico</span>Vermelho</h3>
+            </div>
+            <p>Garrafas PET, potes e frascos limpos. Retire o excesso de residuos antes.</p>
+          </article>
+          <article class="bin-card green">
+            <div class="bin-head">
+              <span class="bin-icon" aria-hidden="true"><i class="fa-solid fa-trash-can"></i></span>
+              <h3><span>Vidro</span>Verde</h3>
+            </div>
+            <p>Garrafas e potes sem tampa metalica. Cuidado com cacos: embale com seguranca.</p>
+          </article>
+          <article class="bin-card yellow">
+            <div class="bin-head">
+              <span class="bin-icon" aria-hidden="true"><i class="fa-solid fa-trash-can"></i></span>
+              <h3><span>Metal</span>Amarelo</h3>
+            </div>
+            <p>Latas, tampas e aluminio em geral. Se possivel, enxague para evitar odores.</p>
+          </article>
+          <article class="bin-card brown">
+            <div class="bin-head">
+              <span class="bin-icon" aria-hidden="true"><i class="fa-solid fa-trash-can"></i></span>
+              <h3><span>Organico</span>Marrom</h3>
+            </div>
+            <p>Restos de alimentos e cascas. Ideal para compostagem e adubo natural.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contato">
+    <div class="footer-content">
+      <h2>Fale com a Mobius</h2>
+      <p class="footer-subtitle">Tem duvidas sobre coleta seletiva? Chama a gente.</p>
+
+      <ul class="contact-list">
+        <li>
+          <a href="mailto:contato@mobiusreciclagem.com.br">
+            <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+            contato@mobiusreciclagem.com.br
+          </a>
+        </li>
+        <li>
+          <a href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            WhatsApp: (00) 00000-0000
+          </a>
+        </li>
+        <li>
+          <a href="https://instagram.com/mobiusreciclagem" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+            @mobiusreciclagem
+          </a>
+        </li>
+      </ul>
+
+      <p class="footer-copy">Mobius Reciclagem - Cuidando da natureza com voce.</p>
+    </div>
+  </footer>
+
+  <script src="teste.js"></script>
+</body>
+</html>
