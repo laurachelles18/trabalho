@@ -314,12 +314,12 @@
         </div>
 
         <div class="form-grid">
-          <div class="field">
+          <div class="field type-fields is-visible" data-fields="cliente funcionario">
             <label for="nome">Nome <span class="required">*</span></label>
             <input id="nome" name="nome" type="text" placeholder="Seu nome" required />
           </div>
 
-          <div class="field">
+          <div class="field type-fields is-visible" data-fields="cliente funcionario">
             <label for="sobrenome">Sobrenome <span class="required">*</span></label>
             <input
               id="sobrenome"
@@ -399,17 +399,6 @@
             <input id="cnpj" name="cnpj" type="text" placeholder="00.000.000/0000-00" />
           </div>
 
-          <div class="field type-fields" data-fields="empresa">
-            <label for="segmento">Segmento</label>
-            <select id="segmento" name="segmento">
-              <option value="">Selecione</option>
-              <option value="industria">Industria</option>
-              <option value="comercio">Comercio</option>
-              <option value="servicos">Servicos</option>
-              <option value="educacao">Educacao</option>
-            </select>
-          </div>
-
           <div class="field full type-fields" data-fields="empresa">
             <label for="responsavel">Responsavel</label>
             <input id="responsavel" name="responsavel" type="text" placeholder="Nome do responsavel" />
@@ -435,9 +424,13 @@
     const typeGroups = document.querySelectorAll(".type-fields");
     const tipoCadastroInput = document.getElementById("tipoCadastro");
 
+    function fieldsMatchType(group, type) {
+      return group.dataset.fields.split(/\s+/).includes(type);
+    }
+
     function setFieldRequirement(groupType, enabled) {
       typeGroups.forEach((group) => {
-        if (group.dataset.fields !== groupType) return;
+        if (!fieldsMatchType(group, groupType)) return;
         const elements = group.querySelectorAll("input, select");
         elements.forEach((element) => {
           if (enabled) {
@@ -455,7 +448,7 @@
       });
 
       typeGroups.forEach((group) => {
-        group.classList.toggle("is-visible", group.dataset.fields === type);
+        group.classList.toggle("is-visible", fieldsMatchType(group, type));
       });
 
       tipoCadastroInput.value = type;

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pontos de Coleta | Mapa Interativo</title>
+  <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+    crossorigin=""
+  />
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f4f7f1;
+      color: #1f2d1f;
+      min-height: 100vh;
+    }
+
+    .page {
+      width: min(1100px, 94%);
+      margin: 28px auto;
+      display: grid;
+      grid-template-columns: 320px 1fr;
+      gap: 18px;
+    }
+
+    .panel {
+      background: #ffffff;
+      border: 1px solid #d7e0d3;
+      border-radius: 12px;
+      padding: 16px;
+      box-shadow: 0 8px 18px rgba(28, 45, 33, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      color: #2f4734;
+    }
+
+    .hint {
+      color: #52624a;
+      font-size: 0.95rem;
+      line-height: 1.45;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #304a35;
+    }
+
+    select {
+      border: 1px solid #c6d3c1;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+      color: #1f2d1f;
+    }
+
+    .counter {
+      background: #eef5ea;
+      border: 1px solid #d5e3d0;
+      border-radius: 8px;
+      padding: 10px;
+      font-size: 0.92rem;
+      color: #304a35;
+    }
+
+    .list {
+      max-height: 280px;
+      overflow: auto;
+      border: 1px solid #e0e8dd;
+      border-radius: 8px;
+      background: #fbfdfb;
+    }
+
+    .list-item {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e6eee2;
+      cursor: pointer;
+      transition: background 0.2s;
+      font-size: 0.92rem;
+    }
+
+    .list-item:last-child {
+      border-bottom: 0;
+    }
+
+    .list-item:hover,
+    .list-item.active {
+      background: #e6f1e1;
+    }
+
+    .list-item strong {
+      display: block;
+      color: #203422;
+      margin-bottom: 3px;
+    }
+
+    #map {
+      min-height: 620px;
+      border-radius: 12px;
+      border: 1px solid #d7e0d3;
+      box-shadow: 0 8px 18px rgba(28, 45, 33, 0.07);
+    }
+
+    .leaflet-popup-content {
+      margin: 10px 12px;
+      line-height: 1.35;
+    }
+
+    .leaflet-popup-content strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #263b2a;
+    }
+
+    @media (max-width: 900px) {
+      .page {
+        grid-template-columns: 1fr;
+      }
+
+      #map {
+        min-height: 460px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="panel">
+      <h1>Pontos de Coleta</h1>
+      <p class="hint">
+        Selecione a cidade e o bairro para visualizar apenas os pontos ativos.
+        Tambem e possivel clicar em um item da lista ou direto no mapa.
+      </p>
+
+      <div class="field">
+        <label for="cidadeSelect">Cidade</label>
+        <select id="cidadeSelect">
+          <option value="all">Todas as cidades</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="bairroSelect">Bairro</label>
+        <select id="bairroSelect">
+          <option value="all">Todos os bairros</option>
+        </select>
+      </div>
+
+      <div id="counter" class="counter">0 pontos encontrados.</div>
+
+      <div id="listaPontos" class="list"></div>
+    </section>
+
+    <section id="map" aria-label="Mapa de pontos de coleta"></section>
+  </main>
+
+  <script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+    crossorigin=""
+  ></script>
+  <script>
+    const pontosDeColeta = [
+      {
+        nome: "Ecoponto Central",
+        cidade: "Sao Paulo",
+        bairro: "Vila Mariana",
+        endereco: "Rua Vergueiro, 2100",
+        materiais: "Papel, plastico, vidro e metal",
+        lat: -23.5882,
+        lng: -46.6346,
+      },
+      {
+        nome: "Coleta Verde Zona Norte",
+        cidade: "Sao Paulo",
+        bairro: "Santana",
+        endereco: "Avenida Braz Leme, 1350",
+        materiais: "Papel, plastico e eletronicos",
+        lat: -23.5008,
+        lng: -46.6253,
+      },
+      {
+        nome: "Ponto Sustentavel Cambui",
+        cidade: "Campinas",
+        bairro: "Cambui",
+        endereco: "Rua Coronel Quirino, 820",
+        materiais: "Vidro, metal e oleo de cozinha",
+        lat: -22.8932,
+        lng: -47.0475,
+      },
+      {
+        nome: "Ecoponto Ouro Verde",
+        cidade: "Campinas",
+        bairro: "Ouro Verde",
+        endereco: "Avenida Ruy Rodrigues, 5050",
+        materiais: "Papel, plastico e entulho leve",
+        lat: -22.9566,
+        lng: -47.1161,
+      },
+      {
+        nome: "Recicla Centro",
+        cidade: "Curitiba",
+        bairro: "Centro",
+        endereco: "Rua Marechal Deodoro, 620",
+        materiais: "Papel, plastico, vidro e metal",
+        lat: -25.4306,
+        lng: -49.2719,
+      },
+      {
+        nome: "Ponto Ecologico Boa Vista",
+        cidade: "Curitiba",
+        bairro: "Boa Vista",
+        endereco: "Rua Holanda, 300",
+        materiais: "Vidro, metal e pilhas",
+        lat: -25.3878,
+        lng: -49.2551,
+      },
+    ];
+
+    const cidadeSelect = document.getElementById("cidadeSelect");
+    const bairroSelect = document.getElementById("bairroSelect");
+    const listaPontos = document.getElementById("listaPontos");
+    const counter = document.getElementById("counter");
+
+    const map = L.map("map").setView([-23.55, -46.63], 5);
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution: "&copy; OpenStreetMap contributors",
+    }).addTo(map);
+
+    let activeMarkers = [];
+    let activeData = [];
+    let highlightedIndex = -1;
+
+    function uniqueValues(arr, key, filterFn) {
+      const base = filterFn ? arr.filter(filterFn) : arr;
+      return [...new Set(base.map((item) => item[key]))].sort();
+    }
+
+    function populateCities() {
+      const cidades = uniqueValues(pontosDeColeta, "cidade");
+      cidades.forEach((cidade) => {
+        const option = document.createElement("option");
+        option.value = cidade;
+        option.textContent = cidade;
+        cidadeSelect.appendChild(option);
+      });
+    }
+
+    function populateBairros() {
+      const cidadeSelecionada = cidadeSelect.value;
+      bairroSelect.innerHTML = '<option value="all">Todos os bairros</option>';
+
+      const bairros = uniqueValues(
+        pontosDeColeta,
+        "bairro",
+        cidadeSelecionada === "all"
+          ? null
+          : (item) => item.cidade === cidadeSelecionada,
+      );
+
+      bairros.forEach((bairro) => {
+        const option = document.createElement("option");
+        option.value = bairro;
+        option.textContent = bairro;
+        bairroSelect.appendChild(option);
+      });
+    }
+
+    function getFilteredPoints() {
+      const cidade = cidadeSelect.value;
+      const bairro = bairroSelect.value;
+
+      return pontosDeColeta.filter((ponto) => {
+        const cidadeOk = cidade === "all" || ponto.cidade === cidade;
+        const bairroOk = bairro === "all" || ponto.bairro === bairro;
+        return cidadeOk && bairroOk;
+      });
+    }
+
+    function clearMarkers() {
+      activeMarkers.forEach((marker) => map.removeLayer(marker));
+      activeMarkers = [];
+    }
+
+    function renderLista(points) {
+      listaPontos.innerHTML = "";
+      highlightedIndex = -1;
+
+      if (!points.length) {
+        const empty = document.createElement("div");
+        empty.className = "list-item";
+        empty.textContent = "Nenhum ponto encontrado para este filtro.";
+        listaPontos.appendChild(empty);
+        return;
+      }
+
+      points.forEach((ponto, index) => {
+        const item = document.createElement("div");
+        item.className = "list-item";
+        item.innerHTML = `<strong>${ponto.nome}</strong>${ponto.cidade} - ${ponto.bairro}<br>${ponto.endereco}`;
+        item.addEventListener("click", () => {
+          const marker = activeMarkers[index];
+          if (marker) {
+            marker.openPopup();
+            map.setView([ponto.lat, ponto.lng], 14);
+            setHighlighted(index);
+          }
+        });
+        listaPontos.appendChild(item);
+      });
+    }
+
+    function setHighlighted(index) {
+      const items = listaPontos.querySelectorAll(".list-item");
+      items.forEach((item) => item.classList.remove("active"));
+      if (items[index]) {
+        items[index].classList.add("active");
+        highlightedIndex = index;
+      }
+    }
+
+    function renderMarkers(points) {
+      clearMarkers();
+
+      points.forEach((ponto, index) => {
+        const marker = L.marker([ponto.lat, ponto.lng]).addTo(map);
+        marker.bindPopup(
+          `<strong>${ponto.nome}</strong>
+          Cidade: ${ponto.cidade}<br>
+          Bairro: ${ponto.bairro}<br>
+          Endereco: ${ponto.endereco}<br>
+          Materiais: ${ponto.materiais}`,
+        );
+
+        marker.on("click", () => {
+          setHighlighted(index);
+        });
+
+        activeMarkers.push(marker);
+      });
+
+      if (points.length) {
+        const group = L.featureGroup(activeMarkers);
+        map.fitBounds(group.getBounds().pad(0.2));
+      }
+    }
+
+    function updateCounter(total) {
+      counter.textContent = `${total} ponto${total === 1 ? "" : "s"} encontrado${total === 1 ? "" : "s"}.`;
+    }
+
+    function applyFilters() {
+      activeData = getFilteredPoints();
+      updateCounter(activeData.length);
+      renderMarkers(activeData);
+      renderLista(activeData);
+    }
+
+    cidadeSelect.addEventListener("change", () => {
+      populateBairros();
+      bairroSelect.value = "all";
+      applyFilters();
+    });
+
+    bairroSelect.addEventListener("change", applyFilters);
+
+    populateCities();
+    populateBairros();
+    applyFilters();
+  </script>
+</body>
+</html>
